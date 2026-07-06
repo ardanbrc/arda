@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arda Anbarci — Financial Mathematics &amp; Economics</title>
+<style>
+  :root{
+    --bg:#FFFFFF;
+    --bg-soft:#F6F7F9;
+    --navy:#132A46;
+    --navy-deep:#0B1B30;
+    --text:#2E3440;
+    --muted:#6B7686;
+    --accent:#2C5F8A;
+    --accent-soft:#EAF2F8;
+    --border:#E2E5EA;
+    --tag-bg:#EEF2F6;
+    --gold:#C08A2E;
+    --gold-soft:#FBF0DD;
+    --teal:#1E7A6E;
+    --teal-soft:#E4F3F0;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .serif{font-family:Georgia,"Times New Roman",serif;}
+  .mono{font-family:"SF Mono",Consolas,"Courier New",monospace;}
+
+  a{ color:var(--accent); }
+
+  .wrap{ max-width:840px; margin:0 auto; padding:0 32px; }
+
+  /* NAV */
+  nav{
+    position:sticky;
+    top:0;
+    background:rgba(255,255,255,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--border);
+    z-index:10;
+  }
+  .nav-inner{
+    max-width:840px;
+    margin:0 auto;
+    padding:16px 32px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+  .nav-name{
+    font-size:15px;
+    font-weight:600;
+    color:var(--navy);
+  }
+  .nav-links{
+    display:flex;
+    gap:24px;
+    align-items:center;
+  }
+  .nav-links a{
+    font-size:13.5px;
+    color:var(--text);
+    text-decoration:none;
+  }
+  .nav-links a:hover{ color:var(--accent); }
+  .nav-cta{
+    font-size:13px;
+    padding:8px 16px;
+    border:1px solid var(--navy);
+    border-radius:4px;
+    color:var(--navy) !important;
+    text-decoration:none;
+    white-space:nowrap;
+  }
+  .nav-cta:hover{ background:var(--navy); color:#fff !important; }
+
+  /* HERO */
+  .hero{ padding:64px 0 40px; position:relative; overflow:visible; }
+  .hero-watermark{
+    position:absolute;
+    top:-30px;
+    right:-20px;
+    font-size:220px;
+    font-family:Georgia,serif;
+    color:var(--accent-soft);
+    z-index:0;
+    line-height:1;
+    user-select:none;
+    pointer-events:none;
+  }
+  .hero-grid{ position:relative; z-index:1; }
+  .hero-photo{
+    position:relative;
+  }
+  .hero-photo::before{
+    content:"";
+    position:absolute;
+    top:-10px;
+    left:-10px;
+    width:100%;
+    height:100%;
+    background:linear-gradient(135deg, var(--gold-soft), var(--teal-soft));
+    border-radius:10px;
+    z-index:-1;
+  }
+  .hero-grid{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:40px;
+  }
+  .hero-grid > div:first-child{ flex:1; min-width:0; }
+  .eyebrow{
+    font-size:12.5px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-weight:600;
+    margin:0 0 14px;
+  }
+  h1.name{
+    font-size:44px;
+    font-weight:400;
+    color:var(--navy-deep);
+    margin:0 0 10px;
+    letter-spacing:-0.01em;
+  }
+  .hero-role{
+    font-size:17px;
+    color:var(--muted);
+    margin:0 0 22px;
+    max-width:480px;
+  }
+  .hero-photo{
+    width:148px;
+    height:148px;
+    border-radius:8px;
+    overflow:hidden;
+    border:1px solid var(--border);
+    flex-shrink:0;
+  }
+  .hero-photo img{
+    width:100%; height:100%; object-fit:cover; display:block;
+  }
+  .availability{
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    padding:9px 14px;
+    background:var(--accent-soft);
+    border-radius:5px;
+    font-size:13px;
+    color:var(--navy);
+    margin-bottom:24px;
+  }
+  .availability-dot{
+    width:7px; height:7px; border-radius:50%;
+    background:#2E8B57;
+    flex-shrink:0;
+  }
+  .hero-actions{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:28px;
+  }
+  .btn{
+    font-size:13.5px;
+    padding:10px 18px;
+    border-radius:5px;
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    transition:all 0.18s ease;
+  }
+  .btn-primary{
+    background:var(--navy);
+    color:#fff;
+  }
+  .btn-primary:hover{ background:var(--navy-deep); transform:translateY(-1px); box-shadow:0 4px 10px rgba(19,42,70,0.25); }
+  .btn-secondary{
+    border:1px solid var(--border);
+    color:var(--text);
+  }
+  .btn-secondary:hover{ border-color:var(--navy); color:var(--navy); transform:translateY(-1px); }
+
+  .contact-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+    font-size:13.5px;
+    color:var(--muted);
+  }
+  .contact-row a{ color:var(--muted); text-decoration:none; }
+  .contact-row a:hover{ color:var(--accent); }
+
+  /* GROWTH CHART SIGNATURE */
+  .chart-band{
+    margin-top:8px;
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+    padding:22px 0;
+  }
+  .chart-band svg{ width:100%; height:auto; display:block; }
+
+  .stats-strip{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:24px;
+    padding:32px 0 8px;
+  }
+  .stat-num{
+    font-family:Georgia,serif;
+    font-size:30px;
+    margin:0 0 4px;
+    line-height:1.1;
+  }
+  .stat-label{
+    font-size:12px;
+    color:var(--muted);
+    margin:0;
+    line-height:1.4;
+  }
+
+  /* SECTIONS */
+  section{ padding:56px 0; }
+  section.alt{ background:var(--bg-soft); }
+  .section-head{
+    margin-bottom:30px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .section-badge{
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:Georgia,serif;
+    font-size:14px;
+    font-weight:700;
+    flex-shrink:0;
+  }
+  .section-eyebrow{
+    font-size:12px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-weight:600;
+    margin:0 0 3px;
+  }
+  .section-head h2{
+    font-size:24px;
+    font-weight:400;
+    color:var(--navy-deep);
+    margin:0;
+  }
+
+  .about-text{
+    font-size:15.5px;
+    color:var(--text);
+    max-width:660px;
+    margin:0 0 16px;
+  }
+  .about-text:last-child{ margin-bottom:0; }
+
+  /* TIMELINE */
+  .timeline{ position:relative; padding-left:26px; }
+  .timeline::before{
+    content:"";
+    position:absolute;
+    left:5px;
+    top:6px;
+    bottom:6px;
+    width:1px;
+    background:var(--border);
+  }
+  .t-entry{
+    position:relative;
+    padding-bottom:36px;
+  }
+  .t-entry:last-child{ padding-bottom:0; }
+  .t-dot{
+    position:absolute;
+    left:-26px;
+    top:5px;
+    width:11px;
+    height:11px;
+    border-radius:50%;
+    background:#fff;
+    border:2px solid var(--accent);
+  }
+  .t-entry:nth-of-type(2) .t-dot{ border-color:var(--gold); }
+  .t-entry:nth-of-type(3) .t-dot{ border-color:var(--teal); }
+  .t-entry:nth-of-type(4) .t-dot{ border-color:var(--accent); }
+  .t-date{
+    font-size:12px;
+    color:var(--muted);
+    margin:0 0 4px;
+    letter-spacing:0.02em;
+  }
+  .t-role{
+    font-size:17px;
+    font-weight:600;
+    color:var(--navy-deep);
+    margin:0 0 2px;
+  }
+  .t-org{
+    font-size:14px;
+    color:var(--accent);
+    margin:0 0 10px;
+  }
+  .t-entry ul{ margin:0; padding-left:18px; }
+  .t-entry li{
+    font-size:14.5px;
+    color:var(--text);
+    margin-bottom:6px;
+  }
+  .badge{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    margin-top:10px;
+    padding:6px 12px;
+    background:var(--accent-soft);
+    color:var(--navy);
+    border-radius:5px;
+    font-size:12.5px;
+  }
+
+  /* SKILLS */
+  .skills-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:28px 40px;
+  }
+  .skill-cat h3{
+    font-size:13px;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    color:var(--navy);
+    font-weight:600;
+    margin:0 0 12px;
+  }
+  .tag-row{ display:flex; flex-wrap:wrap; gap:8px; }
+  .tag{
+    font-size:13px;
+    padding:6px 12px;
+    background:var(--tag-bg);
+    border-radius:5px;
+    color:var(--text);
+    transition:transform 0.15s ease;
+  }
+  .tag:hover{ transform:translateY(-1px); }
+  .tag-gold{ background:var(--gold-soft); color:#7A5A1E; }
+  .tag-teal{ background:var(--teal-soft); color:#175048; }
+  .tag-accent{ background:var(--accent-soft); color:var(--accent); }
+
+  /* EXTRACURRICULARS */
+  .extra-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+  }
+  .extra-card{
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:20px 22px;
+    transition:box-shadow 0.2s ease, transform 0.2s ease;
+  }
+  .extra-card:hover{
+    box-shadow:0 8px 20px rgba(19,42,70,0.08);
+    transform:translateY(-2px);
+  }
+  .extra-card h3{
+    font-size:16px;
+    font-weight:600;
+    margin:0 0 3px;
+    color:var(--navy-deep);
+  }
+  .extra-card .org{ font-size:13px; color:var(--accent); margin:0 0 3px; }
+  .extra-card .when{ font-size:12px; color:var(--muted); margin:0 0 12px; }
+  .extra-card ul{ margin:0; padding-left:18px; }
+  .extra-card li{ font-size:13.5px; color:var(--text); margin-bottom:5px; }
+
+  /* CONTACT / FOOTER */
+  .contact-section{ text-align:center; }
+  .contact-section h2{ margin-bottom:10px; }
+  .contact-section p{ color:var(--muted); font-size:15px; margin:0 0 28px; }
+  .contact-buttons{
+    display:flex;
+    justify-content:center;
+    gap:14px;
+    flex-wrap:wrap;
+    margin-bottom:22px;
+  }
+  footer{
+    text-align:center;
+    padding:28px 0 48px;
+    font-size:12.5px;
+    color:var(--muted);
+  }
+
+  .reveal{
+    opacity:1;
+  }
+
+  @media (max-width:640px){
+    .wrap{ padding:0 20px; }
+    .nav-inner{ padding:14px 20px; }
+    .nav-links{ gap:14px; }
+    .nav-links a:not(.nav-cta){ display:none; }
+    .hero-grid{ flex-direction:column; }
+    .hero-photo{ width:96px; height:96px; order:-1; }
+    h1.name{ font-size:34px; }
+    .skills-grid{ grid-template-columns:1fr; }
+    .extra-grid{ grid-template-columns:1fr; }
+    .stats-strip{ grid-template-columns:1fr 1fr; gap:20px; }
+    .hero-watermark{ font-size:120px; top:-10px; right:-10px; opacity:0.6; }
+    .section-badge{ width:32px; height:32px; font-size:12px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <span class="nav-name serif">Arda Anbarci</span>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a class="nav-cta" href="#contact">Get in touch</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <span class="hero-watermark" aria-hidden="true">∑</span>
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Financial Mathematics &amp; Economics · University of Victoria</p>
+        <h1 class="name serif">Arda Anbarci</h1>
+        <p class="hero-role">Final-year student applying quantitative methods, probability, and financial modeling to real client and market decisions.</p>
+
+        <div class="availability">
+          <span class="availability-dot" aria-hidden="true"></span>
+          Open to summer 2027 internships — wealth management, financial analyst, corporate finance, investment banking
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="mailto:ardanbarci@gmail.com">Email me</a>
+          <a class="btn btn-secondary" href="https://www.linkedin.com/in/ardaanbarci" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+
+        <div class="contact-row">
+          <span>Victoria, BC · eligible to work in Canada</span>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="headshot.jpg" alt="Portrait of Arda Anbarci">
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-band reveal">
+    <svg viewBox="0 0 776 120" preserveAspectRatio="none">
+      <line x1="0" y1="100" x2="776" y2="100" stroke="var(--border)" stroke-width="1"/>
+      <line x1="0" y1="70" x2="776" y2="70" stroke="var(--border)" stroke-width="1" stroke-dasharray="2 4"/>
+      <line x1="0" y1="40" x2="776" y2="40" stroke="var(--border)" stroke-width="1" stroke-dasharray="2 4"/>
+      <path id="curvepath" d="M0,95 L70,88 L140,92 L210,70 L280,75 L350,52 L420,58 L490,36 L560,44 L630,22 L700,28 L776,10"
+        fill="none" stroke="#2C5F8A" stroke-width="2.25"
+        stroke-linejoin="round" stroke-linecap="round"
+        stroke-dasharray="1100" stroke-dashoffset="1100"/>
+    </svg>
+  </div>
+
+  <div class="stats-strip">
+    <div class="stat">
+      <p class="stat-num" style="color:var(--accent);">€300M</p>
+      <p class="stat-label">Investment modeled in case competition</p>
+    </div>
+    <div class="stat">
+      <p class="stat-num" style="color:var(--gold);">40%</p>
+      <p class="stat-label">Membership growth led at UVic Turkish Student Association</p>
+    </div>
+    <div class="stat">
+      <p class="stat-num" style="color:var(--teal);">7-floor</p>
+      <p class="stat-label">Building used as real-world data for capacity model</p>
+    </div>
+    <div class="stat">
+      <p class="stat-num" style="color:var(--navy);">2027</p>
+      <p class="stat-label">Expected graduation, Financial Mathematics &amp; Economics</p>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="reveal" id="about">
+    <div class="section-head">
+      <span class="section-badge" style="background:var(--accent-soft); color:var(--accent);">00</span>
+      <div>
+        <p class="section-eyebrow" style="color:var(--accent);">Background</p>
+        <h2 class="serif">About</h2>
+      </div>
+    </div>
+    <p class="about-text">Hi, I'm Arda. In September 2026 I'll begin my final year of Financial Mathematics and Economics at the University of Victoria, with a strong foundation in both applied and theoretical economics and mathematics. I'm proficient in R for data analytics, along with the full Microsoft Excel toolkit.</p>
+    <p class="about-text">Since May 2026 I've been interning at HUB International, working in a high-volume office — serving clients directly, managing their risk, and walking them through their options. I've loved my time there and learned a great deal about risk and insurance, and I'm looking to move into a role where I can put my skills in data, probability, and economics to work more directly.</p>
+    <p class="about-text">Right now I'm working with a team of four students from across North America on our capstone project, exploring AI integration in the production processes of commercial insurance lines. We'll present our findings to a jury panel in August.</p>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="reveal alt" id="experience" style="margin:0 -32px; padding-left:32px; padding-right:32px;">
+    <div class="section-head">
+      <span class="section-badge" style="background:var(--gold-soft); color:var(--gold);">01</span>
+      <div>
+        <p class="section-eyebrow" style="color:var(--gold);">Career</p>
+        <h2 class="serif">Experience</h2>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="t-entry">
+        <span class="t-dot"></span>
+        <p class="t-date mono">May 2026 — Present</p>
+        <p class="t-role">Insurance Intern</p>
+        <p class="t-org">HUB International, Victoria BC</p>
+        <ul>
+          <li>Serve clients in person and by phone, explaining coverage, risks, and insurance solutions</li>
+          <li>Assess client risk exposures and recommend coverage based on underwriting considerations</li>
+          <li>Process ICBC Autoplan transactions and support personal lines servicing in a high-volume environment</li>
+          <li>Analyze policy structures and financial exposure to align risk with coverage decisions</li>
+        </ul>
+        <span class="badge">Licensed — General Insurance Level 1, Insurance Council of BC</span>
+      </div>
+
+      <div class="t-entry">
+        <span class="t-dot"></span>
+        <p class="t-date mono">November 2025</p>
+        <p class="t-role">Team Member</p>
+        <p class="t-org">Copenhagen Business School Global Case Competition</p>
+        <ul>
+          <li>Built a financial model for a €300M energy storage investment using structured revenue and cost assumptions</li>
+          <li>Evaluated key return drivers and delivered a capital allocation recommendation</li>
+        </ul>
+      </div>
+
+      <div class="t-entry">
+        <span class="t-dot"></span>
+        <p class="t-date mono">Nov 2025 — Dec 2025</p>
+        <p class="t-role">Team Member</p>
+        <p class="t-org">MATH 377 Modelling Project — University of Victoria</p>
+        <ul>
+          <li>Built a queueing-based model, with a 4-person team, analyzing how elevator capacity affects total passenger wait time</li>
+          <li>Derived a formula combining travel time, door-operation delays, and capacity-driven extra trips</li>
+          <li>Collected empirical travel-time data from a 7-floor apartment building to calibrate model parameters</li>
+          <li>Used numerical analysis and visualizations to demonstrate diminishing returns as capacity increases</li>
+        </ul>
+      </div>
+
+      <div class="t-entry">
+        <span class="t-dot"></span>
+        <p class="t-date mono">Apr 2024 — Jan 2025</p>
+        <p class="t-role">Facility Attendant</p>
+        <p class="t-org">Vikes Athletics and Recreation, Victoria BC</p>
+        <ul>
+          <li>Managed 100+ daily interactions to maintain service flow in a high-volume environment</li>
+          <li>Coordinated transactions and scheduling to ensure operational efficiency</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="reveal" id="education">
+    <div class="section-head">
+      <span class="section-badge" style="background:var(--teal-soft); color:var(--teal);">02</span>
+      <div>
+        <p class="section-eyebrow" style="color:var(--teal);">Academics</p>
+        <h2 class="serif">Education</h2>
+      </div>
+    </div>
+    <p class="t-date mono">Class of 2027</p>
+    <p class="t-role">B.Sc., Financial Mathematics &amp; Economics</p>
+    <p class="t-org">University of Victoria, Victoria BC</p>
+    <p style="font-size:14.5px; color:var(--text); margin:0; max-width:600px;">Key coursework: Money and Banking, Financial Accounting, Microeconomics, Statistics, Data Science.</p>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="reveal alt" id="skills" style="margin:0 -32px; padding-left:32px; padding-right:32px;">
+    <div class="section-head">
+      <span class="section-badge" style="background:var(--accent-soft); color:var(--accent);">03</span>
+      <div>
+        <p class="section-eyebrow" style="color:var(--accent);">Toolkit</p>
+        <h2 class="serif">Skills</h2>
+      </div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-cat">
+        <h3>Finance</h3>
+        <div class="tag-row">
+          <span class="tag tag-gold">DCF modeling</span>
+          <span class="tag tag-gold">Valuation fundamentals</span>
+          <span class="tag tag-gold">NPV</span>
+          <span class="tag tag-gold">IRR</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <h3>Programming &amp; data</h3>
+        <div class="tag-row">
+          <span class="tag tag-accent">Python (pandas, NumPy)</span>
+          <span class="tag tag-accent">R (regression, MLE)</span>
+          <span class="tag tag-accent">Sensitivity analysis</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <h3>Excel</h3>
+        <div class="tag-row">
+          <span class="tag tag-teal">Pivot tables</span>
+          <span class="tag tag-teal">Financial modeling</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <h3>Accounting</h3>
+        <div class="tag-row">
+          <span class="tag tag-gold">Financial statement analysis</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <h3>Insurance &amp; risk</h3>
+        <div class="tag-row">
+          <span class="tag tag-teal">Policy analysis</span>
+          <span class="tag tag-teal">Coverage structuring</span>
+          <span class="tag tag-teal">Underwriting fundamentals</span>
+          <span class="tag tag-teal">Risk exposure assessment</span>
+          <span class="tag tag-teal">ICBC Autoplan processing</span>
+          <span class="tag tag-teal">Personal lines servicing</span>
+          <span class="tag tag-teal">Client risk consultation</span>
+          <span class="tag tag-teal">General Insurance Level 1 licensed</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXTRACURRICULARS -->
+  <section class="reveal" id="extracurriculars">
+    <div class="section-head">
+      <span class="section-badge" style="background:var(--gold-soft); color:var(--gold);">04</span>
+      <div>
+        <p class="section-eyebrow" style="color:var(--gold);">Leadership</p>
+        <h2 class="serif">Extracurriculars</h2>
+      </div>
+    </div>
+    <div class="extra-grid">
+      <div class="extra-card">
+        <h3>President &amp; Co-Founder</h3>
+        <p class="org">UVic Turkish Student Association</p>
+        <p class="when mono">Jul 2025 — Present</p>
+        <ul>
+          <li>Founded and scaled the organization, leading a team of 6 executives</li>
+          <li>Led budgeting, event planning, and outreach strategy</li>
+          <li>Increased membership by 40 percent through targeted initiatives</li>
+        </ul>
+      </div>
+      <div class="extra-card">
+        <h3>Member</h3>
+        <p class="org">UVic Investment Club</p>
+        <p class="when mono">Sept 2025 — Present</p>
+        <ul>
+          <li>Participates in ongoing discussion and analysis of markets and portfolio strategy</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="reveal contact-section" id="contact">
+    <div class="section-head" style="justify-content:center;">
+      <span class="section-badge" style="background:var(--teal-soft); color:var(--teal);">05</span>
+      <div style="text-align:left;">
+        <p class="section-eyebrow" style="color:var(--teal);">Get in touch</p>
+        <h2 class="serif">Let's talk</h2>
+      </div>
+    </div>
+    <p>Open to summer 2027 internships in wealth management, financial analysis, corporate finance, and investment banking.</p>
+    <div class="contact-buttons">
+      <a class="btn btn-primary" href="mailto:ardanbarci@gmail.com">ardanbarci@gmail.com</a>
+      <a class="btn btn-secondary" href="https://www.linkedin.com/in/ardaanbarci" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Arda Anbarci · Victoria, BC
+</footer>
+
+<script>
+  window.addEventListener('load', function(){
+    var p = document.getElementById('curvepath');
+    if(p){
+      setTimeout(function(){
+        p.style.transition = 'stroke-dashoffset 1.8s ease';
+        p.style.strokeDashoffset = '0';
+      }, 200);
+    }
+  });
+</script>
+
+</body>
+</html>
